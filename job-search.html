@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Jobs - TalentAI Marketplace</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div id="main-navbar"></div>
+
+  <main class="py-4">
+    <div class="container-fluid px-lg-5">
+      
+      <!-- Search Banner -->
+      <div class="saas-card p-4 mb-4 border-neutral">
+        <h4 class="fw-bold text-slate-900 mb-2">Explore AI-Matched Tech Opportunities</h4>
+        <p class="text-slate-500 small mb-3">Live candidate skill matching based on your active resume profile</p>
+
+        <div class="row g-3">
+          <div class="col-md-7">
+            <div class="input-group">
+              <span class="input-group-text border-neutral text-slate-400"><i class="bi bi-search"></i></span>
+              <input type="text" class="form-control border-start-0" id="search-input" placeholder="Search by title, tech stack (e.g. PyTorch, React), or company...">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <select class="form-select" id="salary-filter" onchange="filterJobs()">
+              <option value="0">All Annual Salaries</option>
+              <option value="120000">$120,000+ / year</option>
+              <option value="150000">$150,000+ / year</option>
+              <option value="180000">$180,000+ / year</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-brand w-100" onclick="filterJobs()">
+              Filter Jobs
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Marketplace Grid -->
+      <div class="row g-4">
+        
+        <!-- Left Filter Panel -->
+        <div class="col-lg-3">
+          <div class="saas-card p-4 border-neutral">
+            <h6 class="fw-bold text-slate-900 mb-3"><i class="bi bi-funnel me-1 text-primary-brand"></i> Filter by Skill Tag</h6>
+
+            <div class="d-flex flex-wrap gap-2" id="filter-skill-tags">
+              <span class="badge badge-skill cursor-pointer skill-filter-tag active" data-skill="">All Skills</span>
+              <span class="badge badge-skill cursor-pointer skill-filter-tag" data-skill="Python">Python</span>
+              <span class="badge badge-skill cursor-pointer skill-filter-tag" data-skill="PyTorch">PyTorch</span>
+              <span class="badge badge-skill cursor-pointer skill-filter-tag" data-skill="React">React</span>
+              <span class="badge badge-skill cursor-pointer skill-filter-tag" data-skill="Kubernetes">Kubernetes</span>
+              <span class="badge badge-skill cursor-pointer skill-filter-tag" data-skill="TypeScript">TypeScript</span>
+            </div>
+
+            <div class="p-3 rounded-3 bg-neutral-subtle border border-neutral text-slate-600 fs-xs mt-4">
+              <i class="bi bi-info-circle me-1 text-primary-brand"></i> Match percentage badges re-calculate live based on your candidate skills.
+            </div>
+          </div>
+        </div>
+
+        <!-- Job Card Stream Column -->
+        <div class="col-lg-9">
+          <div id="jobs-list-container" class="d-flex flex-column gap-3">
+            <div class="text-center py-5 text-slate-500 small">Loading jobs marketplace...</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <div id="main-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/aiEngine.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    let activeSkillFilter = "";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadJobs();
+
+      document.querySelectorAll(".skill-filter-tag").forEach(tag => {
+        tag.addEventListener("click", () => {
+          document.querySelectorAll(".skill-filter-tag").forEach(t => t.classList.remove("active", "bg-primary-badge"));
+          tag.classList.add("active", "bg-primary-badge");
+          activeSkillFilter = tag.getAttribute("data-skill");
+          filterJobs();
+        });
+      });
+
+      document.getElementById("search-input").addEventListener("keyup", (e) => {
+        if (e.key === "Enter") filterJobs();
+      });
+    });
+
+    async function filterJobs() {
+      const search = document.getElementById("search-input").value;
+      const minSalary = document.getElementById("salary-filter").value;
+      loadJobs({ search, minSalary, skill: activeSkillFilter });
+    }
+
+    async function loadJobs(filters = {}) {
+      const container = document.getElementById("jobs-list-container");
+      const [jobsRes, profRes] = await Promise.all([
+        mockApi.getJobs(filters),
+        mockApi.getCandidateProfile()
+      ]);
+
+      if (jobsRes.status === 200) {
+        const jobs = jobsRes.data;
+        const candidateSkills = profRes.data ? profRes.data.skills.map(s => s.name) : [];
+
+        if (jobs.length === 0) {
+          container.innerHTML = `
+            <div class="saas-card p-5 text-center text-slate-500">
+              <i class="bi bi-search fs-1 mb-2 text-slate-400"></i>
+              <h6>No matching job postings found.</h6>
+              <p class="fs-xs mb-0">Try clearing filters or searching for alternative tech keywords.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = jobs.map(job => {
+          const matchRes = AIEngine.calculateMatchScore(candidateSkills, job.requiredSkills, job.niceToHaveSkills);
+          const score = matchRes.totalScore;
+
+          return `
+            <div class="saas-card saas-card-interactive p-4">
+              <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3 mb-2">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <h5 class="fw-bold text-slate-900 mb-0">
+                      <a href="job-detail.html?id=${job.id}" class="text-slate-900 text-decoration-none hover-primary">${job.title}</a>
+                    </h5>
+                    <span class="badge bg-neutral-subtle text-slate-700 border border-neutral fs-xs">${job.type}</span>
+                  </div>
+                  <div class="fs-xs text-slate-500">
+                    <strong class="text-slate-800">${job.company}</strong> • ${job.location} • Posted ${job.postedDate}
+                  </div>
+                </div>
+
+                <div class="text-md-end">
+                  <span class="status-pill status-shortlisted">
+                    <i class="bi bi-stars me-1"></i> ${score}% AI Match
+                  </span>
+                </div>
+              </div>
+
+              <p class="text-slate-600 small mb-3 leading-relaxed">${job.description}</p>
+
+              <div class="mb-3 d-flex flex-wrap gap-1">
+                ${job.requiredSkills.map(skill => {
+                  const isMatch = candidateSkills.some(cs => cs.toLowerCase() === skill.toLowerCase());
+                  return `<span class="badge ${isMatch ? 'badge-skill-match' : 'badge-skill'}">${skill}</span>`;
+                }).join("")}
+              </div>
+
+              <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center pt-3 border-top gap-3">
+                <span class="fw-bold text-success fs-sm"><i class="bi bi-cash-stack me-1"></i> ${job.salary}</span>
+                <div class="d-flex gap-2">
+                  <a href="job-detail.html?id=${job.id}" class="btn btn-outline-brand btn-sm">
+                    View Details
+                  </a>
+                  <a href="job-detail.html?id=${job.id}&autoApply=true" class="btn btn-brand btn-sm">
+                    One-Click Apply
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+  </script>
+</body>
+</html>

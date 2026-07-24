@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applicants & AI Rankings - TalentAI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div id="main-navbar"></div>
+
+  <div class="app-layout">
+    <div id="app-sidebar" class="app-sidebar d-none d-lg-block"></div>
+
+    <main class="app-content">
+      
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+          <span class="badge bg-primary-badge fs-xs mb-1">Recruiter Pipeline</span>
+          <h3 class="fw-bold text-slate-900 mb-0">Candidate Applicants & AI Match Rankings</h3>
+        </div>
+
+        <div class="d-flex gap-2">
+          <select class="form-select form-select-sm" id="filter-job-select" onchange="filterApplicantsByJob()">
+            <option value="">All Job Postings</option>
+            <!-- Rendered via JS -->
+          </select>
+        </div>
+      </div>
+
+      <div class="saas-card p-4">
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr class="text-slate-500 fs-xs uppercase tracking-wider border-bottom">
+                <th>Candidate</th>
+                <th>Applied Job</th>
+                <th>AI Match Score</th>
+                <th>Pipeline Stage</th>
+                <th>Interview Date</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="applicants-tbody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="main-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/aiEngine.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    let allApps = [];
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      populateJobFilter();
+      loadApplicants();
+    });
+
+    async function populateJobFilter() {
+      const jobsRes = await mockApi.getJobs();
+      if (jobsRes.status === 200) {
+        const select = document.getElementById("filter-job-select");
+        const urlParams = new URLSearchParams(window.location.search);
+        const selectedJobId = urlParams.get("jobId") || "";
+
+        select.innerHTML = `<option value="">All Job Postings</option>` + jobsRes.data.map(j => `
+          <option value="${j.id}" ${j.id === selectedJobId ? 'selected' : ''}>${j.title}</option>
+        `).join("");
+      }
+    }
+
+    async function loadApplicants() {
+      const jobId = document.getElementById("filter-job-select").value;
+      const res = await mockApi.getRecruiterApplications(jobId || null);
+
+      if (res.status === 200) {
+        allApps = res.data.sort((a, b) => b.aiMatchScore - a.aiMatchScore);
+        renderTable();
+      }
+    }
+
+    function filterApplicantsByJob() {
+      loadApplicants();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("applicants-tbody");
+      if (allApps.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-4 text-slate-500 small">
+              No applicant submissions found for this job selection.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = allApps.map(app => `
+        <tr class="border-bottom">
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <div class="avatar-circle" style="width:32px; height:32px; font-size:0.8rem;">${app.candidateName.charAt(0)}</div>
+              <div>
+                <a href="candidate-match-detail.html?id=${app.id}" class="fw-bold text-slate-900 text-decoration-none hover-primary">${app.candidateName}</a>
+                <div class="fs-xs text-slate-500">${app.candidateEmail}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="fw-semibold text-slate-800 small">${app.jobTitle}</div>
+            <div class="fs-xs text-slate-500">Applied ${app.appliedDate}</div>
+          </td>
+          <td>
+            <span class="badge bg-primary-badge font-bold fs-xs p-2">
+              <i class="bi bi-stars me-1"></i> ${app.aiMatchScore}% Match
+            </span>
+          </td>
+          <td>
+            <select class="form-select form-select-sm fs-xs" onchange="updateStage('${app.id}', this.value)">
+              <option value="Submitted" ${app.status === 'Submitted' ? 'selected' : ''}>Submitted</option>
+              <option value="AI Screened" ${app.status === 'AI Screened' ? 'selected' : ''}>AI Screened</option>
+              <option value="Shortlisted" ${app.status === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option>
+              <option value="Interview Scheduled" ${app.status === 'Interview Scheduled' ? 'selected' : ''}>Interview Scheduled</option>
+              <option value="Offer Extended" ${app.status === 'Offer Extended' ? 'selected' : ''}>Offer Extended</option>
+              <option value="Rejected" ${app.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+            </select>
+          </td>
+          <td>
+            <span class="fs-xs text-warning font-semibold">${app.interviewDate || 'Not scheduled'}</span>
+          </td>
+          <td class="text-end">
+            <a href="candidate-match-detail.html?id=${app.id}" class="btn btn-outline-brand btn-sm">
+              <i class="bi bi-cpu me-1"></i> AI Evaluation Report
+            </a>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function updateStage(appId, newStatus) {
+      await mockApi.updateApplicationStatus(appId, newStatus);
+      App.showToast(`Updated applicant stage to: ${newStatus}`, "success");
+    }
+  </script>
+</body>
+</html>

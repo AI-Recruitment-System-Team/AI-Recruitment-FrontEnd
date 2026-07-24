@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiter Workspace - TalentAI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <div id="main-navbar"></div>
+
+  <div class="app-layout">
+    <!-- Fixed Left Sidebar -->
+    <div id="app-sidebar" class="app-sidebar d-none d-lg-block"></div>
+
+    <!-- Main Content Area -->
+    <main class="app-content">
+      
+      <!-- Top Workspace Banner -->
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+          <span class="badge bg-primary-badge mb-1 fs-xs">Recruiter Workspace</span>
+          <h3 class="fw-bold text-slate-900 mb-0">Hiring Overview & Talent Pipeline</h3>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="create-job.html" class="btn btn-brand btn-sm">
+            <i class="bi bi-plus-lg me-1"></i> Post New Job
+          </a>
+          <a href="recruiter-applications.html" class="btn btn-outline-brand btn-sm">
+            <i class="bi bi-award me-1"></i> View Applicants
+          </a>
+        </div>
+      </div>
+
+      <!-- Dashboard Metric Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="saas-card p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="fs-xs font-bold text-slate-500 uppercase tracking-wider">Active Jobs</span>
+              <div class="feature-icon-box" style="width:36px; height:36px; font-size:1rem;"><i class="bi bi-briefcase"></i></div>
+            </div>
+            <h2 class="fw-extrabold text-slate-900 mb-1" id="metric-active-jobs">3</h2>
+            <div class="fs-xs text-success font-medium"><i class="bi bi-graph-up-arrow me-1"></i>+1 this week</div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+          <div class="saas-card p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="fs-xs font-bold text-slate-500 uppercase tracking-wider">Total Applicants</span>
+              <div class="feature-icon-box" style="width:36px; height:36px; font-size:1rem;"><i class="bi bi-people"></i></div>
+            </div>
+            <h2 class="fw-extrabold text-slate-900 mb-1" id="metric-applicants">63</h2>
+            <div class="fs-xs text-slate-500">Across 4 postings</div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+          <div class="saas-card p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="fs-xs font-bold text-slate-500 uppercase tracking-wider">AI Shortlisted</span>
+              <div class="feature-icon-box" style="width:36px; height:36px; font-size:1rem;"><i class="bi bi-stars"></i></div>
+            </div>
+            <h2 class="fw-extrabold text-primary-brand mb-1" id="metric-shortlisted">18</h2>
+            <div class="fs-xs text-success font-medium">85%+ Match score</div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+          <div class="saas-card p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="fs-xs font-bold text-slate-500 uppercase tracking-wider">Scheduled Interviews</span>
+              <div class="feature-icon-box" style="width:36px; height:36px; font-size:1rem;"><i class="bi bi-calendar-event"></i></div>
+            </div>
+            <h2 class="fw-extrabold text-slate-900 mb-1" id="metric-interviews">4</h2>
+            <div class="fs-xs text-warning font-medium">Upcoming this week</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <!-- Analytics Widget & Charts Placeholder -->
+        <div class="col-lg-8">
+          <div class="saas-card p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between pb-3 border-bottom mb-4">
+              <h6 class="fw-bold text-slate-900 mb-0"><i class="bi bi-bar-chart-line me-2 text-primary-brand"></i> Candidate Skill Distribution Analytics</h6>
+              <span class="badge bg-secondary-badge fs-xs">Live NLP Telemetry</span>
+            </div>
+
+            <!-- Custom Visual Chart Placeholder -->
+            <div class="p-4 rounded-3 bg-neutral-subtle border border-neutral mb-4">
+              <div class="d-flex justify-content-between align-items-end mb-3" style="height: 140px;">
+                <div class="text-center flex-fill">
+                  <div class="bg-primary rounded-t mx-auto mb-2" style="width: 36px; height: 110px;"></div>
+                  <span class="fs-xs font-bold text-slate-700">Python</span>
+                </div>
+                <div class="text-center flex-fill">
+                  <div class="bg-secondary rounded-t mx-auto mb-2" style="width: 36px; height: 95px;"></div>
+                  <span class="fs-xs font-bold text-slate-700">PyTorch</span>
+                </div>
+                <div class="text-center flex-fill">
+                  <div class="bg-primary rounded-t mx-auto mb-2" style="width: 36px; height: 80px;"></div>
+                  <span class="fs-xs font-bold text-slate-700">React</span>
+                </div>
+                <div class="text-center flex-fill">
+                  <div class="bg-secondary rounded-t mx-auto mb-2" style="width: 36px; height: 60px;"></div>
+                  <span class="fs-xs font-bold text-slate-700">Docker</span>
+                </div>
+                <div class="text-center flex-fill">
+                  <div class="bg-primary rounded-t mx-auto mb-2" style="width: 36px; height: 45px;"></div>
+                  <span class="fs-xs font-bold text-slate-700">FastAPI</span>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between fs-xs text-slate-500 border-top pt-2">
+                <span>Top tech skills required vs parsed in candidate pool</span>
+                <span class="font-semibold text-slate-700">Avg Candidate Score: 88.4%</span>
+              </div>
+            </div>
+
+            <!-- Recent Applications List -->
+            <h6 class="fw-bold text-slate-900 mb-3">Recent AI Rankings & Submissions</h6>
+            <div id="recent-apps-container" class="d-flex flex-column gap-2">
+              <div class="text-center text-slate-500 py-3 small">Loading applicant stream...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Widgets: AI Insights & Interviews -->
+        <div class="col-lg-4">
+          <!-- AI Insights -->
+          <div class="saas-card p-4 mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="brand-logo-badge" style="width:28px; height:28px; font-size:0.8rem;">AI</span>
+              <h6 class="fw-bold text-slate-900 mb-0">Platform Talent Insights</h6>
+            </div>
+            <div class="p-3 rounded-3 bg-secondary-badge border mb-3">
+              <div class="fw-bold text-slate-800 small mb-1"><i class="bi bi-lightbulb me-1 text-primary-brand"></i> High Matching Candidate Alert</div>
+              <p class="fs-xs text-slate-600 mb-0">Alex Rivera scored 92% match for <strong>Senior AI Engineer</strong>. Recommended for technical screen.</p>
+            </div>
+            <div class="p-3 rounded-3 bg-neutral-subtle border text-slate-600 fs-xs">
+              <span class="fw-bold text-slate-800">Recruitment Velocity:</span> 85% of applicants have verified PyTorch and FastAPI skill badges.
+            </div>
+          </div>
+
+          <!-- Upcoming Interview Schedule -->
+          <div class="saas-card p-4">
+            <h6 class="fw-bold text-slate-900 mb-3"><i class="bi bi-calendar-check me-2 text-primary-brand"></i> Scheduled Interviews</h6>
+            <div id="interview-list-container" class="d-flex flex-column gap-2">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="main-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/aiEngine.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Force recruiter session if not logged in
+      const userRes = await mockApi.getCurrentUser();
+      if (!userRes.data || userRes.data.role !== "recruiter") {
+        await mockApi.login("recruiter@nexusai.com", "password", "recruiter");
+      }
+
+      loadDashboardData();
+    });
+
+    async function loadDashboardData() {
+      const [jobsRes, appsRes] = await Promise.all([
+        mockApi.getJobs(),
+        mockApi.getRecruiterApplications()
+      ]);
+
+      if (jobsRes.status === 200) {
+        document.getElementById("metric-active-jobs").innerText = jobsRes.data.length;
+      }
+
+      if (appsRes.status === 200) {
+        const apps = appsRes.data;
+        document.getElementById("metric-applicants").innerText = apps.length * 5 + 12;
+        const shortlisted = apps.filter(a => a.aiMatchScore >= 85);
+        document.getElementById("metric-shortlisted").innerText = shortlisted.length;
+
+        const scheduled = apps.filter(a => a.interviewDate);
+        document.getElementById("metric-interviews").innerText = scheduled.length || 1;
+
+        // Render Recent Applications
+        const recentContainer = document.getElementById("recent-apps-container");
+        recentContainer.innerHTML = apps.map(app => `
+          <div class="p-3 rounded-3 border border-neutral d-flex justify-content-between align-items-center">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <a href="candidate-match-detail.html?id=${app.id}" class="fw-bold text-slate-800 text-decoration-none hover-primary">${app.candidateName}</a>
+                <span class="badge bg-primary-badge fs-xs">${app.aiMatchScore}% Match</span>
+              </div>
+              <span class="fs-xs text-slate-500">${app.jobTitle} • Applied ${app.appliedDate}</span>
+            </div>
+            <a href="candidate-match-detail.html?id=${app.id}" class="btn btn-outline-brand btn-sm">
+              AI Analysis
+            </a>
+          </div>
+        `).join("");
+
+        // Render Interview List
+        const interviewContainer = document.getElementById("interview-list-container");
+        interviewContainer.innerHTML = apps.map(app => `
+          <div class="p-3 rounded-3 bg-neutral-subtle border border-neutral">
+            <div class="fw-bold text-slate-800 small">${app.candidateName}</div>
+            <div class="fs-xs text-slate-500">${app.jobTitle}</div>
+            <div class="fs-xs font-semibold text-warning mt-1"><i class="bi bi-clock me-1"></i> ${app.interviewDate || '2026-07-28 14:00 PST'}</div>
+          </div>
+        `).join("");
+      }
+    }
+  </script>
+</body>
+</html>

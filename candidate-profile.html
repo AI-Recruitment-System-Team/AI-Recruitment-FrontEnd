@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Profile - TalentAI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div id="main-navbar"></div>
+
+  <div class="app-layout">
+    <div id="app-sidebar" class="app-sidebar d-none d-lg-block"></div>
+
+    <main class="app-content">
+      
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <span class="badge bg-secondary-badge fs-xs mb-1">Profile Management</span>
+          <h3 class="fw-bold text-slate-900 mb-0">Candidate Bio & Skills Matrix</h3>
+        </div>
+        <button class="btn btn-brand btn-sm" onclick="saveProfile()">
+          <i class="bi bi-floppy me-1"></i> Save Changes
+        </button>
+      </div>
+
+      <div class="row g-4">
+        
+        <!-- Left: Personal Information -->
+        <div class="col-lg-7">
+          <div class="saas-card p-4 p-md-5 mb-4">
+            <h6 class="fw-bold text-slate-900 mb-4 pb-2 border-bottom">Personal Information</h6>
+
+            <form id="profileForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label text-slate-700 small font-semibold">Full Name</label>
+                  <input type="text" class="form-control" id="prof-name" value="Alex Rivera">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-slate-700 small font-semibold">Email Address</label>
+                  <input type="email" class="form-control" id="prof-email" value="alex.rivera@example.com">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-slate-700 small font-semibold">Phone</label>
+                  <input type="text" class="form-control" id="prof-phone" value="+1 (555) 234-5678">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-slate-700 small font-semibold">Location</label>
+                  <input type="text" class="form-control" id="prof-location" value="San Francisco, CA">
+                </div>
+                <div class="col-12">
+                  <label class="form-label text-slate-700 small font-semibold">Professional Headline</label>
+                  <input type="text" class="form-control" id="prof-headline" value="Senior Full-Stack & AI Systems Developer">
+                </div>
+                <div class="col-12">
+                  <label class="form-label text-slate-700 small font-semibold">Bio / Summary</label>
+                  <textarea class="form-control" id="prof-bio" rows="4"></textarea>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Skills Manager -->
+        <div class="col-lg-5">
+          
+          <div class="saas-card p-4 mb-4">
+            <h6 class="fw-bold text-slate-900 mb-3 pb-2 border-bottom"><i class="bi bi-cpu me-1 text-primary-brand"></i> Add New Verified Skill</h6>
+
+            <div class="mb-3">
+              <label class="form-label text-slate-700 fs-xs font-semibold">Skill Name</label>
+              <input type="text" class="form-control" id="new-skill-name" placeholder="e.g. LangChain, Kubernetes, PyTorch">
+            </div>
+            
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label text-slate-700 fs-xs font-semibold">Proficiency</label>
+                <select class="form-select" id="new-skill-prof">
+                  <option value="Expert">Expert</option>
+                  <option value="Advanced" selected>Advanced</option>
+                  <option value="Intermediate">Intermediate</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label text-slate-700 fs-xs font-semibold">Category</label>
+                <select class="form-select" id="new-skill-cat">
+                  <option value="AI/ML">AI / ML</option>
+                  <option value="Backend">Backend</option>
+                  <option value="Frontend">Frontend</option>
+                  <option value="DevOps">DevOps</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-brand btn-sm w-100" onclick="addSkill()">
+              <i class="bi bi-plus-lg me-1"></i> Add Skill to Profile
+            </button>
+          </div>
+
+          <!-- Existing Verified Skills List -->
+          <div class="saas-card p-4">
+            <h6 class="fw-bold text-slate-900 mb-3 pb-2 border-bottom">Current Skills List (<span id="skill-count">0</span>)</h6>
+            <div id="profile-skills-list" class="d-flex flex-wrap gap-2">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <div id="main-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/aiEngine.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    let profileData = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const res = await mockApi.getCandidateProfile();
+      if (res.status === 200) {
+        profileData = res.data;
+        renderProfile();
+      }
+    });
+
+    function renderProfile() {
+      const p = profileData;
+      document.getElementById("prof-name").value = p.fullName;
+      document.getElementById("prof-email").value = p.email;
+      document.getElementById("prof-phone").value = p.phone || '';
+      document.getElementById("prof-location").value = p.location || '';
+      document.getElementById("prof-headline").value = p.headline || '';
+      document.getElementById("prof-bio").value = p.bio || '';
+
+      renderSkillsList();
+    }
+
+    function renderSkillsList() {
+      const container = document.getElementById("profile-skills-list");
+      document.getElementById("skill-count").innerText = profileData.skills.length;
+
+      container.innerHTML = profileData.skills.map((s, idx) => `
+        <span class="badge badge-skill-match d-inline-flex align-items-center gap-1">
+          ${s.name} <span class="fw-normal text-slate-600">(${s.proficiency})</span>
+          <i class="bi bi-x ms-1 cursor-pointer" onclick="removeSkill(${idx})"></i>
+        </span>
+      `).join("");
+    }
+
+    function addSkill() {
+      const name = document.getElementById("new-skill-name").value.trim();
+      const proficiency = document.getElementById("new-skill-prof").value;
+      const category = document.getElementById("new-skill-cat").value;
+
+      if (!name) return;
+
+      profileData.skills.push({ name, proficiency, category });
+      document.getElementById("new-skill-name").value = "";
+      renderSkillsList();
+      App.showToast(`Added ${name} to skills profile`, "info");
+    }
+
+    function removeSkill(idx) {
+      profileData.skills.splice(idx, 1);
+      renderSkillsList();
+    }
+
+    async function saveProfile() {
+      profileData.fullName = document.getElementById("prof-name").value;
+      profileData.email = document.getElementById("prof-email").value;
+      profileData.phone = document.getElementById("prof-phone").value;
+      profileData.location = document.getElementById("prof-location").value;
+      profileData.headline = document.getElementById("prof-headline").value;
+      profileData.bio = document.getElementById("prof-bio").value;
+
+      await mockApi.updateCandidateProfile(profileData);
+      App.showToast("Profile updated successfully!", "success");
+    }
+  </script>
+</body>
+</html>

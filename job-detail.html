@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Details - TalentAI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div id="main-navbar"></div>
+
+  <main class="py-5">
+    <div class="container-fluid px-lg-5">
+      
+      <!-- Back Link & Top Bar -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="job-search.html" class="btn btn-outline-brand btn-sm">
+          <i class="bi bi-arrow-left me-1"></i> Back to Jobs
+        </a>
+        <span class="badge bg-primary-badge fs-xs" id="detail-job-type">Full-time</span>
+      </div>
+
+      <!-- Main Layout -->
+      <div class="row g-4">
+        
+        <!-- Left Column: Job Spec -->
+        <div class="col-lg-8">
+          <div class="saas-card p-4 p-md-5 mb-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <h3 class="fw-bold text-slate-900 mb-1" id="detail-job-title">Senior AI / Machine Learning Engineer</h3>
+                <div class="text-slate-500 small">
+                  <strong class="text-slate-800" id="detail-job-company">Nexus AI Solutions</strong> • 
+                  <span id="detail-job-location">San Francisco, CA (Hybrid)</span> • 
+                  Posted <span id="detail-job-date">2026-07-15</span>
+                </div>
+              </div>
+              <span class="status-pill status-shortlisted fs-xs" id="detail-match-badge">
+                <i class="bi bi-stars me-1"></i> 92% AI Match
+              </span>
+            </div>
+
+            <hr class="my-4 border-neutral">
+
+            <h6 class="fw-bold text-slate-900 mb-2">Role Overview</h6>
+            <p class="text-slate-700 leading-relaxed mb-4" id="detail-job-desc">
+              Loading job overview description...
+            </p>
+
+            <h6 class="fw-bold text-slate-900 mb-2">Core Required Technical Skills</h6>
+            <div class="d-flex flex-wrap gap-2 mb-4" id="detail-req-skills">
+              <!-- Rendered via JS -->
+            </div>
+
+            <h6 class="fw-bold text-slate-900 mb-2">Nice-To-Have Skills</h6>
+            <div class="d-flex flex-wrap gap-2 mb-4" id="detail-nice-skills">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Recruiter Details & Apply Action Box -->
+        <div class="col-lg-4">
+          <div class="saas-card p-4 bg-white mb-4 sticky-top" style="top: 80px;">
+            <div class="mb-4">
+              <span class="fs-xs font-bold text-slate-500 uppercase tracking-wider">Salary Offer</span>
+              <h3 class="fw-extrabold text-slate-900 mb-1" id="detail-job-salary">$160,000 - $200,000</h3>
+              <span class="fs-xs text-slate-500">Based on experience and skill evaluation</span>
+            </div>
+
+            <div class="p-3 rounded-3 bg-secondary-badge border mb-4">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="avatar-circle" style="width:32px; height:32px; font-size:0.8rem;">SJ</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-slate-800 small">Sarah Jenkins</h6>
+                  <span class="fs-xs text-slate-500">Hiring Manager</span>
+                </div>
+              </div>
+              <p class="fs-xs text-slate-600 mb-0">Active screening candidate applications with AI matching engine.</p>
+            </div>
+
+            <button class="btn btn-brand btn-lg w-100 py-3 mb-2" onclick="openApplyModal()">
+              Submit Application
+            </button>
+            <div class="text-center fs-xs text-slate-500">
+              Attach parsed resume & auto-compute match score
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Apply Modal -->
+  <div class="modal fade" id="applyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content saas-card p-2 bg-white">
+        <div class="modal-header border-bottom">
+          <h6 class="modal-title fw-bold text-slate-900">Apply for Position</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label text-slate-700 small font-semibold">Select Resume Version</label>
+            <select class="form-select" id="apply-resume-select">
+              <!-- Rendered via JS -->
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-slate-700 small font-semibold">Cover Note / Candidate Note</label>
+            <textarea class="form-control" id="apply-cover-note" rows="3" placeholder="Explain why your technical experience fits this role..."></textarea>
+          </div>
+
+          <div class="p-3 rounded-3 bg-secondary-badge border mb-2">
+            <div class="d-flex align-items-center justify-content-between fs-xs text-slate-800 font-semibold mb-1">
+              <span>Estimated AI Match Score</span>
+              <span class="text-primary-brand" id="modal-estimated-score">92%</span>
+            </div>
+            <p class="fs-xs text-slate-600 mb-0">Score dynamically generated based on candidate skills matrix.</p>
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-outline-brand btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-brand btn-sm" onclick="submitApplication()">Confirm Application</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/aiEngine.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    let currentJob = null;
+    let applyModalObj = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      applyModalObj = new bootstrap.Modal(document.getElementById("applyModal"));
+      
+      const urlParams = new URLSearchParams(window.location.search);
+      const jobId = urlParams.get("id") || "job-101";
+      const autoApply = urlParams.get("autoApply");
+
+      const res = await mockApi.getJobById(jobId);
+      if (res.status === 200) {
+        currentJob = res.data;
+        renderJobDetails();
+        populateResumeSelect();
+
+        if (autoApply === "true") {
+          setTimeout(() => openApplyModal(), 300);
+        }
+      }
+    });
+
+    async function renderJobDetails() {
+      const job = currentJob;
+      document.getElementById("detail-job-title").innerText = job.title;
+      document.getElementById("detail-job-company").innerText = job.company;
+      document.getElementById("detail-job-location").innerText = job.location;
+      document.getElementById("detail-job-date").innerText = job.postedDate;
+      document.getElementById("detail-job-salary").innerText = job.salary;
+      document.getElementById("detail-job-desc").innerText = job.description;
+
+      const profRes = await mockApi.getCandidateProfile();
+      const candSkills = profRes.data ? profRes.data.skills.map(s => s.name) : [];
+      const matchRes = AIEngine.calculateMatchScore(candSkills, job.requiredSkills, job.niceToHaveSkills);
+
+      document.getElementById("detail-match-badge").innerHTML = `<i class="bi bi-stars me-1"></i> ${matchRes.totalScore}% AI Match`;
+
+      document.getElementById("detail-req-skills").innerHTML = job.requiredSkills.map(s => {
+        const isMatch = candSkills.some(cs => cs.toLowerCase() === s.toLowerCase());
+        return `<span class="badge ${isMatch ? 'badge-skill-match' : 'badge-skill'}">${s}</span>`;
+      }).join("");
+
+      document.getElementById("detail-nice-skills").innerHTML = (job.niceToHaveSkills || []).map(s => `
+        <span class="badge badge-skill">${s}</span>
+      `).join("");
+    }
+
+    async function populateResumeSelect() {
+      const resumesRes = await mockApi.getResumes();
+      if (resumesRes.status === 200) {
+        const select = document.getElementById("apply-resume-select");
+        select.innerHTML = resumesRes.data.map(r => `
+          <option value="${r.id}">${r.versionName} (${r.title})</option>
+        `).join("");
+      }
+    }
+
+    function openApplyModal() {
+      applyModalObj.show();
+    }
+
+    async function submitApplication() {
+      const resumeId = document.getElementById("apply-resume-select").value;
+      const coverNote = document.getElementById("apply-cover-note").value;
+
+      const res = await mockApi.applyForJob({
+        jobId: currentJob.id,
+        resumeId: resumeId,
+        coverNote: coverNote
+      });
+
+      if (res.status === 201) {
+        applyModalObj.hide();
+        App.showConfetti();
+        App.showToast("Application submitted successfully!", "success");
+        setTimeout(() => {
+          window.location.href = "candidate-applications.html";
+        }, 1000);
+      }
+    }
+  </script>
+</body>
+</html>

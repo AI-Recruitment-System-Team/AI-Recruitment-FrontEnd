@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Candidate Evaluation Report - TalentAI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div id="main-navbar"></div>
+
+  <main class="py-4">
+    <div class="container-fluid px-lg-5">
+      
+      <!-- Top Action Nav -->
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <a href="recruiter-applications.html" class="btn btn-outline-brand btn-sm">
+          <i class="bi bi-arrow-left me-1"></i> Back to Applicants Pipeline
+        </a>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-brand btn-sm" onclick="openScheduleModal()">
+            <i class="bi bi-calendar-plus me-1"></i> Schedule Interview
+          </button>
+          <button class="btn btn-brand btn-sm" onclick="openActionModal()">
+            <i class="bi bi-envelope me-1"></i> Recruiter Action / Send Email
+          </button>
+        </div>
+      </div>
+
+      <!-- Candidate Header Banner -->
+      <div class="saas-card p-4 p-md-5 mb-4">
+        <div class="row align-items-center g-3">
+          <div class="col-md-8">
+            <h3 class="fw-bold text-slate-900 mb-1" id="cand-detail-name">Alex Rivera</h3>
+            <p class="text-slate-600 small mb-2" id="cand-detail-headline">Senior Full-Stack & AI Systems Developer</p>
+            <div class="fs-xs text-slate-500">
+              Applied Position: <strong class="text-slate-800" id="cand-job-title">Senior AI Engineer</strong> • 
+              Applied Date: <span id="cand-applied-date">2026-07-16</span>
+            </div>
+          </div>
+
+          <div class="col-md-4 text-md-end">
+            <div class="d-inline-flex flex-column align-items-md-end">
+              <span class="fs-xs text-slate-500 mb-1">Pipeline Stage</span>
+              <select class="form-select form-select-sm text-slate-900 mb-1" id="detail-stage-select" onchange="updateStageFromDetail(this.value)">
+                <option value="Submitted">Submitted</option>
+                <option value="AI Screened">AI Screened</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interview Scheduled">Interview Scheduled</option>
+                <option value="Offer Extended">Offer Extended</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <div class="fs-xs text-warning font-semibold" id="cand-interview-date"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main AI Analysis Layout Grid -->
+      <div class="row g-4 mb-4">
+        
+        <!-- Left Column: Insights, Matrix, Interview Questions -->
+        <div class="col-lg-8">
+          
+          <!-- Executive Insights Card -->
+          <div class="saas-card p-4 mb-4">
+            <h6 class="fw-bold text-slate-900 mb-2 pb-2 border-bottom"><i class="bi bi-cpu me-1 text-primary-brand"></i> AI Executive Summary</h6>
+            <p class="text-slate-700 small leading-relaxed mb-4" id="ai-summary-text">
+              Loading AI evaluation insights...
+            </p>
+
+            <div class="row g-3">
+              <!-- Key Strengths -->
+              <div class="col-md-6">
+                <div class="p-3 rounded-3 bg-secondary-badge border border-secondary h-100">
+                  <h6 class="text-secondary-brand font-bold mb-2 small"><i class="bi bi-check-circle me-1"></i> Verified Key Strengths</h6>
+                  <ul class="list-unstyled small text-slate-700 d-flex flex-column gap-1 mb-0 fs-xs" id="ai-strengths-list">
+                    <!-- Rendered via JS -->
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Gaps / Risks -->
+              <div class="col-md-6">
+                <div class="p-3 rounded-3 bg-cream-accent border border-neutral h-100">
+                  <h6 class="text-slate-800 font-bold mb-2 small"><i class="bi bi-exclamation-triangle me-1 text-primary-brand"></i> Identified Skill Gaps / Risks</h6>
+                  <ul class="list-unstyled small text-slate-700 d-flex flex-column gap-1 mb-0 fs-xs" id="ai-gaps-list">
+                    <!-- Rendered via JS -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills Matrix Comparison Table -->
+          <div class="saas-card p-4 mb-4">
+            <h6 class="fw-bold text-slate-900 mb-3 pb-2 border-bottom">Technical Skills Overlap Matrix</h6>
+            
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead>
+                  <tr class="fs-xs text-slate-500 uppercase tracking-wider">
+                    <th>Category</th>
+                    <th>Required Job Skill</th>
+                    <th>Candidate Match Status</th>
+                  </tr>
+                </thead>
+                <tbody id="skills-matrix-tbody">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- AI Recommended Interview Questions -->
+          <div class="saas-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+              <h6 class="fw-bold text-slate-900 mb-0"><i class="bi bi-chat-quote me-1 text-primary-brand"></i> AI Recommended Interview Questions</h6>
+              <button class="btn btn-sm btn-outline-brand" onclick="regenerateQuestions()"><i class="bi bi-arrow-clockwise me-1"></i> Regenerate</button>
+            </div>
+
+            <div class="d-flex flex-column gap-2" id="ai-questions-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Score Circle Gauge & Category Sub-bars -->
+        <div class="col-lg-4">
+          
+          <!-- Score Gauge Card -->
+          <div class="saas-card p-4 text-center mb-4">
+            <h6 class="fw-bold text-slate-900 mb-3">Overall AI Match Score</h6>
+            
+            <div class="score-circle-gauge my-3" id="main-score-circle" style="--score-val: 92;">
+              <div class="score-circle-inner">
+                <div class="fw-extrabold fs-2 text-slate-900" id="main-score-num">92%</div>
+                <div class="fs-xs text-slate-500">Compatibility</div>
+              </div>
+            </div>
+
+            <span class="status-pill status-shortlisted mb-4 d-inline-block" id="main-score-label">Top Recommended Match</span>
+
+            <!-- Category Sub-bars -->
+            <div class="text-start">
+              <div class="mb-3">
+                <div class="d-flex justify-content-between fs-xs text-slate-700 mb-1 font-semibold">
+                  <span>Technical Skills Overlap</span>
+                  <span id="cat-tech-score">95%</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar" id="cat-tech-bar" style="width: 95%; background-color: var(--color-primary);"></div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex justify-content-between fs-xs text-slate-700 mb-1 font-semibold">
+                  <span>Experience Fit</span>
+                  <span id="cat-exp-score">90%</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar" id="cat-exp-bar" style="width: 90%; background-color: var(--color-secondary);"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="d-flex justify-content-between fs-xs text-slate-700 mb-1 font-semibold">
+                  <span>Education & Certifications</span>
+                  <span id="cat-edu-score">88%</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar" id="cat-edu-bar" style="width: 88%; background-color: var(--color-primary-dark);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attached Resume Card -->
+          <div class="saas-card p-4">
+            <h6 class="fw-bold text-slate-900 mb-3">Attached Resume Document</h6>
+            <div class="p-3 rounded-3 bg-neutral-subtle border border-neutral mb-2">
+              <div class="fw-bold text-slate-800 small mb-1" id="cand-res-title">Alex_Rivera_AI_Engineer.pdf</div>
+              <div class="fs-xs text-slate-500 mb-2">Parsed Skills Count: <span id="cand-parsed-count">9 skills</span></div>
+              <button class="btn btn-sm btn-outline-brand w-100" onclick="App.showToast('Displaying parsed resume preview.', 'info')">
+                <i class="bi bi-eye me-1"></i> Preview Document
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Schedule Modal -->
+  <div class="modal fade" id="scheduleModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content saas-card p-2 ">
+        <div class="modal-header border-bottom">
+          <h6 class="modal-title fw-bold text-slate-900">Schedule Technical Screen</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label text-slate-700 small font-semibold">Date & Time</label>
+            <input type="text" class="form-control" id="sched-datetime" value="2026-07-28 14:00 PST">
+          </div>
+          <div class="mb-3">
+            <label class="form-label text-slate-700 small font-semibold">Meeting URL</label>
+            <input type="text" class="form-control" id="sched-link" value="https://meet.google.com/xyz-abc-123">
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-outline-brand btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-brand btn-sm" onclick="saveSchedule()">Confirm Interview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Action Modal -->
+  <div class="modal fade" id="actionModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content saas-card p-2">
+        <div class="modal-header border-bottom">
+          <h6 class="modal-title fw-bold text-slate-900">Dispatch Candidate Email</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label text-slate-700 small font-semibold">Template Action</label>
+            <select class="form-select" id="email-template-select" onchange="applyEmailTemplate(this.value)">
+              <option value="shortlist">Shortlist & Invite to Interview</option>
+              <option value="offer">Extend Job Offer</option>
+              <option value="reject">Send Polite Rejection Notice</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label text-slate-700 small font-semibold">Email Content</label>
+            <textarea class="form-control" id="email-body-text" rows="4"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-outline-brand btn-sm" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-brand btn-sm" onclick="sendCandidateEmail()">Send Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/aiEngine.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    let currentApp = null;
+    let schedModalObj = null;
+    let actionModalObj = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      schedModalObj = new bootstrap.Modal(document.getElementById("scheduleModal"));
+      actionModalObj = new bootstrap.Modal(document.getElementById("actionModal"));
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const appId = urlParams.get("id") || "app-301";
+
+      const res = await mockApi.getApplicationById(appId);
+      if (res.status === 200) {
+        currentApp = res.data;
+        renderAppDetails();
+      }
+    });
+
+    function renderAppDetails() {
+      const app = currentApp;
+      document.getElementById("cand-detail-name").innerText = app.candidateName;
+      document.getElementById("cand-detail-headline").innerText = app.candidateHeadline;
+      document.getElementById("cand-job-title").innerText = app.jobTitle;
+      document.getElementById("cand-applied-date").innerText = app.appliedDate;
+      document.getElementById("detail-stage-select").value = app.status;
+      document.getElementById("cand-res-title").innerText = app.resumeTitle;
+
+      if (app.interviewDate) {
+        document.getElementById("cand-interview-date").innerHTML = `<i class="bi bi-clock me-1"></i> ${app.interviewDate}`;
+      }
+
+      document.getElementById("main-score-num").innerText = `${app.aiMatchScore}%`;
+      document.getElementById("main-score-circle").style.setProperty("--score-val", app.aiMatchScore);
+
+      if (app.aiCategoryScores) {
+        document.getElementById("cat-tech-score").innerText = `${app.aiCategoryScores.technical}%`;
+        document.getElementById("cat-tech-bar").style.width = `${app.aiCategoryScores.technical}%`;
+
+        document.getElementById("cat-exp-score").innerText = `${app.aiCategoryScores.experience}%`;
+        document.getElementById("cat-exp-bar").style.width = `${app.aiCategoryScores.experience}%`;
+
+        document.getElementById("cat-edu-score").innerText = `${app.aiCategoryScores.education}%`;
+        document.getElementById("cat-edu-bar").style.width = `${app.aiCategoryScores.education}%`;
+      }
+
+      if (app.aiInsights) {
+        document.getElementById("ai-summary-text").innerText = app.aiInsights.summary;
+        document.getElementById("ai-strengths-list").innerHTML = app.aiInsights.strengths.map(s => `
+          <li>• ${s}</li>
+        `).join("");
+
+        document.getElementById("ai-gaps-list").innerHTML = app.aiInsights.gaps.map(g => `
+          <li>• ${g}</li>
+        `).join("");
+
+        renderQuestions(app.aiInsights.recommendedQuestions);
+      }
+
+      if (app.skillAnalysis) {
+        const matrixBody = document.getElementById("skills-matrix-tbody");
+        const rows = [];
+        app.skillAnalysis.matched.forEach(m => {
+          rows.push(`<tr class="border-bottom"><td><span class="fs-xs text-slate-500">Required Skill</span></td><td class="fw-bold text-slate-800">${m}</td><td><span class="badge badge-skill-match">Verified Match</span></td></tr>`);
+        });
+        app.skillAnalysis.missing.forEach(m => {
+          rows.push(`<tr class="border-bottom"><td><span class="fs-xs text-slate-500">Required Skill</span></td><td class="fw-bold text-slate-800">${m}</td><td><span class="badge badge-skill-missing">Missing Skill</span></td></tr>`);
+        });
+        app.skillAnalysis.additional.forEach(m => {
+          rows.push(`<tr class="border-bottom"><td><span class="fs-xs text-slate-500">Extra Skill</span></td><td class="fw-bold text-slate-800">${m}</td><td><span class="badge badge-skill">Candidate Extra</span></td></tr>`);
+        });
+        matrixBody.innerHTML = rows.join("");
+      }
+
+      applyEmailTemplate("shortlist");
+    }
+
+    function renderQuestions(questions) {
+      const container = document.getElementById("ai-questions-container");
+      container.innerHTML = questions.map((q, idx) => `
+        <div class="p-3 rounded-3 bg-cream-accent border border-neutral">
+          <div class="fs-xs font-bold text-primary-brand mb-1">Question ${idx + 1}</div>
+          <p class="text-slate-800 small mb-0 font-monospace">"${q}"</p>
+        </div>
+      `).join("");
+    }
+
+    function regenerateQuestions() {
+      if (!currentApp) return;
+      const jobTitle = currentApp.jobTitle;
+      const missing = currentApp.skillAnalysis ? currentApp.skillAnalysis.missing : [];
+
+      const newQuestions = [
+        `How have you structured error handling and logging in ${currentApp.skillAnalysis.matched[0] || 'production systems'}?`,
+        `Given the requirements for ${jobTitle}, walk us through an architectural trade-off decision you made recently.`,
+        `What strategy would you use to bridge your experience with ${missing[0] || 'our core tech stack'}?`
+      ];
+
+      renderQuestions(newQuestions);
+      App.showToast("Regenerated AI interview questions!", "info");
+    }
+
+    async function updateStageFromDetail(newStatus) {
+      if (!currentApp) return;
+      await mockApi.updateApplicationStatus(currentApp.id, newStatus);
+      App.showToast(`Updated stage to: ${newStatus}`, "success");
+    }
+
+    function openScheduleModal() {
+      schedModalObj.show();
+    }
+
+    async function saveSchedule() {
+      const dt = document.getElementById("sched-datetime").value;
+      await mockApi.updateApplicationStatus(currentApp.id, "Interview Scheduled", dt);
+      schedModalObj.hide();
+      App.showConfetti();
+      App.showToast(`Interview scheduled!`, "success");
+      document.getElementById("detail-stage-select").value = "Interview Scheduled";
+      document.getElementById("cand-interview-date").innerHTML = `<i class="bi bi-clock me-1"></i> ${dt}`;
+    }
+
+    function openActionModal() {
+      actionModalObj.show();
+    }
+
+    function applyEmailTemplate(type) {
+      const name = currentApp ? currentApp.candidateName : "Candidate";
+      const title = currentApp ? currentApp.jobTitle : "the position";
+      const textarea = document.getElementById("email-body-text");
+
+      if (type === "shortlist") {
+        textarea.value = `Hi ${name},\n\nWe were impressed by your profile for ${title}. We would love to invite you for a technical screen.\n\nBest regards,\nNexus AI Hiring Team`;
+      } else if (type === "offer") {
+        textarea.value = `Dear ${name},\n\nWe are thrilled to extend a formal job offer for the ${title} position!\n\nWarm regards,\nNexus HR`;
+      } else if (type === "reject") {
+        textarea.value = `Hi ${name},\n\nThank you for applying. We have chosen to move forward with candidates whose tech stack aligns more closely with our requirements.\n\nBest of luck!`;
+      }
+    }
+
+    function sendCandidateEmail() {
+      const template = document.getElementById("email-template-select").value;
+      actionModalObj.hide();
+      App.showToast("Email dispatched to candidate!", "success");
+      if (template === "offer") updateStageFromDetail("Offer Extended");
+      if (template === "reject") updateStageFromDetail("Rejected");
+    }
+  </script>
+</body>
+</html>
