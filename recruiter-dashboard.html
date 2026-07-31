@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recruiter Workspace - TalentAI</title>
+  <title>Recruiter Workspace</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <link href="css/styles.css" rel="stylesheet">
@@ -89,7 +89,7 @@
           <div class="saas-card p-4 h-100">
             <div class="d-flex align-items-center justify-content-between pb-3 border-bottom mb-4">
               <h6 class="fw-bold text-slate-900 mb-0"><i class="bi bi-bar-chart-line me-2 text-primary-brand"></i> Candidate Skill Distribution Analytics</h6>
-              <span class="badge bg-secondary-badge fs-xs">Live NLP Telemetry</span>
+              <span class="badge bg-secondary-badge fs-xs">AI Matching Analytics</span>
             </div>
 
             <!-- Custom Visual Chart Placeholder -->
@@ -136,14 +136,14 @@
           <div class="saas-card p-4 mb-4">
             <div class="d-flex align-items-center gap-2 mb-3">
               <span class="brand-logo-badge" style="width:28px; height:28px; font-size:0.8rem;">AI</span>
-              <h6 class="fw-bold text-slate-900 mb-0">Platform Talent Insights</h6>
+              <h6 class="fw-bold text-slate-900 mb-0">AI Recruitment Insights</h6>
             </div>
             <div class="p-3 rounded-3 bg-secondary-badge border mb-3">
               <div class="fw-bold text-slate-800 small mb-1"><i class="bi bi-lightbulb me-1 text-primary-brand"></i> High Matching Candidate Alert</div>
               <p class="fs-xs text-slate-600 mb-0">Alex Rivera scored 92% match for <strong>Senior AI Engineer</strong>. Recommended for technical screen.</p>
             </div>
             <div class="p-3 rounded-3 bg-neutral-subtle border text-slate-600 fs-xs">
-              <span class="fw-bold text-slate-800">Recruitment Velocity:</span> 85% of applicants have verified PyTorch and FastAPI skill badges.
+              <span class="fw-bold text-slate-800">Recruitment Velocity:</span> 85% of applicants matched required technical skills.
             </div>
           </div>
 
@@ -172,7 +172,7 @@
       // Force recruiter session if not logged in
       const userRes = await mockApi.getCurrentUser();
       if (!userRes.data || userRes.data.role !== "recruiter") {
-        await mockApi.login("recruiter@nexusai.com", "password", "recruiter");
+        await mockApi.login("recruiter@jobhub.com", "password", "recruiter");
       }
 
       loadDashboardData();

@@ -1,5 +1,5 @@
 /**
- * TALENTAI RECRUITMENT SYSTEM - AI MATCHING & PARSING ENGINE
+ * JobHub RECRUITMENT SYSTEM - AI MATCHING & PARSING ENGINE
  * Preserved scoring algorithm, NLP skill parser dictionary, and insight generator.
  */
 

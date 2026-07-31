@@ -1,5 +1,5 @@
 /**
- * TALENTAI RECRUITMENT SYSTEM - MAIN APP CONTROLLER
+ * JobHub RECRUITMENT SYSTEM - MAIN APP CONTROLLER
  * Manages modern navigation, left fixed sidebar layouts, quick role switcher, toasts, and lightweight confetti.
  */
 
@@ -23,8 +23,8 @@ window.App = {
       <nav class="navbar navbar-expand-lg border-bottom sticky-top bg-white py-2 shadow-sm">
         <div class="container-fluid px-lg-4">
           <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark fs-5 me-4" href="index.html">
-            <span class="brand-logo-badge">T</span>
-            <span>Talent<span class="text-primary-brand">AI</span></span>
+            <span class="brand-logo-badge">J</span>
+            <span>Job<span class="text-primary-brand">Hub</span></span>
           </a>
 
           <button class="navbar-toggler border-0 shadow-none p-1" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
@@ -182,9 +182,9 @@ window.App = {
 
         <div class="mt-auto p-3 m-3 rounded-3 bg-secondary-light border border-secondary text-slate-700 small">
           <div class="d-flex align-items-center gap-2 fw-semibold mb-1">
-            <i class="bi bi-cpu text-primary-brand"></i> TalentAI Engine
+            <i class="bi bi-cpu text-primary-brand"></i> JobHub Insights
           </div>
-          <p class="mb-0 text-slate-600 fs-xs">Automated NLP parsing & zero-bias candidate evaluation active.</p>
+          <p class="mb-0 text-slate-600 fs-xs">Helping candidates and recruiters connect efficiently.</p>
         </div>
       </aside>
     `;
@@ -220,18 +220,18 @@ window.App = {
           <div class="row g-4 mb-4">
             <div class="col-lg-6">
               <a class="d-flex align-items-center gap-2 fw-bold text-dark fs-5 text-decoration-none mb-3" href="index.html">
-                <span class="brand-logo-badge">T</span>
-                <span>Talent<span class="text-primary-brand">AI</span></span>
+                <span class="brand-logo-badge">J</span>
+                <span>Job<span class="text-primary-brand">Hub</span></span>
               </a>
               <p class="text-slate-600 small leading-relaxed pe-lg-5 mb-0">
-                Precision AI recruitment platform. Objective candidate skill matching, NLP resume parsing, and automated ranking.
+                JobHub connects talented professionals with top employers through a modern, streamlined hiring experience.
               </p>
             </div>
             <div class="col-6 col-md-3 col-lg-3">
               <h6 class="text-dark fw-bold small uppercase tracking-wider mb-3">Product</h6>
               <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
                 <li><a href="job-search.html" class="text-slate-600 text-decoration-none hover-primary">Explore Jobs</a></li>
-                <li><a href="index.html#features" class="text-slate-600 text-decoration-none hover-primary">AI Capabilities</a></li>
+                <li><a href="index.html#features" class="text-slate-600 text-decoration-none hover-primary">Features</a></li>
                 <li><a href="index.html#pricing" class="text-slate-600 text-decoration-none hover-primary">Pricing Plans</a></li>
               </ul>
             </div>
@@ -245,7 +245,7 @@ window.App = {
             </div>
           </div>
           <div class="border-top pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center small text-slate-500">
-            <div>© 2026 TalentAI Platform Inc. All rights reserved.</div>
+            <div>© 2026 JobHub Platform Inc. All rights reserved.</div>
             <div class="d-flex gap-3 mt-2 mt-md-0">
               <a href="#" class="text-slate-500 text-decoration-none">Privacy Policy</a>
               <a href="#" class="text-slate-500 text-decoration-none">Terms of Service</a>

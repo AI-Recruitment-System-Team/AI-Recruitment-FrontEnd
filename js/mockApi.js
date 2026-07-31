@@ -1,5 +1,5 @@
 /**
- * TALENTAI RECRUITMENT SYSTEM - MOCK REST API SERVICES LAYER
+ * JobHub RECRUITMENT SYSTEM - MOCK REST API SERVICES LAYER
  * Fully compatible with original data structures and LocalStorage persistence keys.
  */
 
